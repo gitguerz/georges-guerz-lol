@@ -157,3 +157,53 @@ h3 { font-family: var(--body); font-weight: 700; letter-spacing: 0; } /* card he
 /* ===== Service list tweaks ===== */
 .svc-desc { display: block; flex-basis: 100%; color: var(--soft); font-size: 0.95rem; margin-top: 4px; } /* one-line description under each service */
 .price-list li { flex-wrap: wrap; } /* lets the description drop to its own line */
+
+/* ===== George's own look: take a number at the deli counter ===== */
+.georges { --ticket: #D7262E; --ticket-dark: #9E1820; --mustard: #E8B21C; --wax: #F7F3E8; --pickle: #4F7A28; --counter: #2A1F1B; --round: 'Titan One', 'Arial Black', sans-serif; background: var(--wax); } /* ticket red, mustard, wax paper, pickle green */
+.georges h1, .georges h2, .georges .logo { font-family: var(--round); font-weight: 400; letter-spacing: 0; } /* round, friendly counter-sign letters */
+.georges h2 { color: var(--counter); } /* dark headings on wax paper */
+.georges .visit h2 { color: #fff; } /* white on the dark visit band */
+.georges .hero-shade { background: linear-gradient(90deg, rgba(42, 31, 27, 0.92) 0%, rgba(42, 31, 27, 0.55) 45%, rgba(42, 31, 27, 0.05) 75%), linear-gradient(0deg, rgba(42, 31, 27, 0.95) 0%, rgba(42, 31, 27, 0) 55%); } /* warm dark shade */
+.georges .site-header, .georges .visit { background-color: var(--counter); } /* dark header and visit band */
+.georges .flag-stripe { height: 10px; background: repeating-linear-gradient(90deg, var(--ticket) 0 22px, var(--mustard) 22px 26px); } /* a strip of red tickets with mustard gaps */
+.georges .eyebrow, .georges .fact-label { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--ticket); } /* plain red labels */
+.georges .eyebrow-light { color: var(--mustard); } /* mustard labels on dark */
+.georges .logo span { color: var(--mustard); } /* mustard line under the name */
+
+/* Each menu item is a tear-off "take a number" ticket */
+.georges .prices { background-color: var(--counter); } /* the dark counter */
+.georges .prices h2 { color: #fff; } /* white heading */
+.georges .price-list { counter-reset: ticket 40; display: grid; gap: 14px; } /* tickets stacked like a roll, numbers start at 41 */
+.georges .price-list li { counter-increment: ticket; position: relative; display: grid; grid-template-columns: 78px 1fr; column-gap: 18px; align-items: center; padding: 16px 20px 16px 16px; border: 0; background: var(--ticket); color: #fff; border-radius: 4px; -webkit-mask: radial-gradient(circle 7px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; mask: radial-gradient(circle 7px at 0 50%, transparent 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 7px at 100% 50%, transparent 98%, #000) right / 51% 100% no-repeat; } /* red ticket with a half-circle notch cut out of each end */
+.georges .price-list li::before { content: counter(ticket); grid-row: span 2; display: grid; place-items: center; height: 100%; min-height: 64px; font-family: var(--round); font-size: 2rem; color: #fff; border-right: 2px dashed rgba(255, 255, 255, 0.6); } /* the big ticket number, with a dashed tear line */
+.georges .price-list .name { font-family: var(--round); font-size: 1.3rem; color: #fff; } /* item name in the round font */
+.georges .svc-desc { color: #FFE3DF; } /* light text that reads on red */
+.georges .prices .price-note { color: #EEE3D6; } /* light note under the tickets */
+.georges .cut-img { border-radius: 6px; border: 10px solid var(--wax); box-shadow: 0 0 0 2px var(--mustard), 0 20px 40px rgba(0, 0, 0, 0.4); transform: rotate(-2deg); } /* photo wrapped in wax paper, set down a little crooked */
+
+/* Wax paper panels, red buttons */
+.georges .service-card, .georges .fact, .georges .steps li, .georges .review { border: 0; box-shadow: none; border-radius: 10px; } /* plain panels */
+.georges .service-card { background: #fff; border-top: 6px solid var(--mustard); } /* mustard edge */
+.georges .service-card:nth-child(even) { border-top-color: var(--pickle); } /* pickle green on every other one */
+.georges .service-card:hover { transform: none; } /* no hover lift */
+.georges .btn-primary { background: var(--ticket); box-shadow: none; } /* ticket-red button */
+.georges .btn-primary:hover { background: var(--ticket-dark); } /* darker on hover */
+.georges .site-header .btn-primary { background: var(--mustard); color: var(--counter); } /* mustard header button */
+.georges .steps li::before { background: var(--pickle); } /* pickle-green number disc */
+.georges .review::before { color: #D69A0F; } /* mustard stars */
+.georges .text-link { color: var(--ticket-dark); } /* red links */
+.georges .phone { color: var(--mustard); } /* mustard phone number on dark */
+.georges .link-row { display: flex; flex-wrap: wrap; column-gap: 28px; margin-top: 28px; } /* review links side by side */
+.georges .link-row .text-link { margin-top: 0; } /* the row holds the space above */
+
+/* ===== Phone action bar ===== */
+.action-bar { display: none; } /* hidden on bigger screens */
+@media (max-width: 640px) {
+  .georges .action-bar { display: grid; grid-template-columns: 1.4fr 1fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; } /* two buttons pinned to the bottom */
+  .georges .action-bar a { padding: 16px 6px; text-align: center; font-weight: 700; text-decoration: none; color: #fff; background: var(--counter); } /* dark Directions */
+  .georges .action-bar .action-main { background: var(--ticket); } /* red Call button */
+  .georges { padding-bottom: 60px; } /* room so the bar never covers the footer */
+  .georges .hero .btn-row { display: none; } /* the bottom bar already has these */
+  .georges .price-list li { grid-template-columns: 60px 1fr; } /* narrower number stub on phones */
+  .georges .cut-img { transform: none; } /* straight photo on small screens */
+}
