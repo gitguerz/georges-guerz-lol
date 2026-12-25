@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">                                                       <!-- text encoding -->
   <meta name="viewport" content="width=device-width, initial-scale=1">         <!-- fit phones -->
-  <title>George's Deli, New Windsor NY | Concept by Guerz</title>              <!-- tab title -->
-  <meta name="description" content="Concept homepage for George's Deli at 287 Windsor Hwy in New Windsor, NY. Heroes on fresh bread, chicken parm and meatballs, sandwich platters and 6-foot heroes for parties. Open from 6 AM."> <!-- search snippet -->
+  <title>George's Deli | Heroes &amp; Party Platters in New Windsor, NY (concept by Guerz)</title>              <!-- tab title -->
+  <meta name="description" content="Heroes on fresh bread, chicken parm, platters and 6-foot party heroes at 287 Windsor Hwy, New Windsor, NY. Open from 6 AM. Call 845-558-3466."> <!-- search snippet -->
   <meta name="robots" content="noindex">                                       <!-- a concept, keep it out of search -->
   <link rel="preconnect" href="https://fonts.googleapis.com">                  <!-- warm up the font server -->
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>         <!-- and its file server -->
   <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet"> <!-- Alfa Slab like a deli sign, Libre Franklin to read -->
-  <link rel="stylesheet" href="styles.css?v=20261225a">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
+  <link rel="stylesheet" href="styles.css?v=20261225c">                        <!-- all the styles, date-stamped so browsers fetch the new file -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Restaurant",
-    "name": "George's Deli",
+    "name": "George's Deli", "description": "Heroes on fresh bread, chicken parm, platters and 6-foot party heroes at 287 Windsor Hwy, New Windsor, NY. Open from 6 AM. Call 845-558-3466.", "image": "https://georges.guerz.lol/images/og.jpg",
     "telephone": "+1-845-558-3466",
     "url": "https://www.georgesdeli.net",
     "address": { "@type": "PostalAddress", "streetAddress": "287 Windsor Hwy, Ste 250", "addressLocality": "New Windsor", "addressRegion": "NY", "postalCode": "12553", "addressCountry": "US" },
@@ -23,13 +23,22 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "06:00", "closes": "17:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "06:00", "closes": "16:00" }
     ],
-    "servesCuisine": ["Deli", "Sandwiches"],
-    "aggregateRating": { "@type": "AggregateRating", "ratingValue": 4.6, "reviewCount": 72 }
+    "servesCuisine": ["Deli", "Sandwiches"]
   }
   </script> <!-- facts for search engines and maps -->
+  <link rel="canonical" href="https://georges.guerz.lol/">                          <!-- the one true address of this page -->
+  <meta property="og:type" content="website">                  <!-- link previews: what this is -->
+  <meta property="og:title" content="George's Deli | Heroes &amp; Party Platters in New Windsor, NY (concept by Guerz)"> <!-- link previews: headline -->
+  <meta property="og:description" content="Heroes on fresh bread, chicken parm, platters and 6-foot party heroes at 287 Windsor Hwy, New Windsor, NY. Open from 6 AM. Call 845-558-3466."> <!-- link previews: blurb -->
+  <meta property="og:url" content="https://georges.guerz.lol/">                     <!-- link previews: address -->
+  <meta property="og:locale" content="en_US">                  <!-- link previews: language -->
+  <meta property="og:image" content="https://georges.guerz.lol/images/og.jpg"> <!-- link previews: picture -->
+  <meta property="og:image:alt" content="A hero sandwich being stacked"> <!-- and its description -->
+  <meta name="twitter:card" content="summary_large_image">     <!-- big picture on X -->
 </head>
 <body>
-  <p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not George's official site. The sandwich up top is drawn in code; the food photos are from George's own site.</p> <!-- honest banner -->
+  <a class="skip" href="#main">Skip to content</a>                                     <!-- keyboard shortcut past the header -->
+  <aside aria-label="About this concept"><p class="concept">Concept homepage by <a href="https://guerz.lol/websites.html">Guerz</a>. Not George's official site. The sandwich up top is drawn in code; the food photos are from George's own site.</p></aside> <!-- honest banner -->
 
   <header class="top">
     <a class="brand" href="#main">George's <span>Deli</span></a>                     <!-- name -->
@@ -42,12 +51,12 @@
     <a class="btn btn-mustard" href="tel:+18455583466">Call 845-558-3466</a>        <!-- phone -->
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <!-- HERO: build a hero, then make it six feet -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Stack it high.</h1>
-        <p class="hint" id="hint">Tap a topping to drop it on the roll.</p>       <!-- what to do -->
+        <p class="hint" id="hint" role="status">Tap a topping to drop it on the roll.</p>       <!-- what to do -->
         <div class="toppings" role="group" aria-label="Toppings">                  <!-- the deli case -->
           <button type="button" class="top-btn" data-t="ham">Ham</button>
           <button type="button" class="top-btn" data-t="salami">Salami</button>
@@ -66,7 +75,7 @@
         </div>
         <p class="privacy">The camera stays on your device. Nothing is recorded or uploaded.</p> <!-- privacy promise -->
       </div>
-      <canvas id="hero-roll" aria-label="A long hero roll on butcher paper. Toppings you pick fall onto it and stack up."></canvas> <!-- the sandwich -->
+      <canvas role="img" id="hero-roll" aria-label="A long hero roll on butcher paper. Toppings you pick fall onto it and stack up."></canvas> <!-- the sandwich -->
     </section>
 
     <!-- THE COUNTER: what people order -->
@@ -121,13 +130,13 @@
       </div>
       <table class="week">                                                              <!-- hours; today gets highlighted -->
         <caption>Hours</caption>
-        <tr data-days="1"><th>Monday</th><td>6 AM to 5 PM</td></tr>
-        <tr data-days="2"><th>Tuesday</th><td>6 AM to 5 PM</td></tr>
-        <tr data-days="3"><th>Wednesday</th><td>6 AM to 5 PM</td></tr>
-        <tr data-days="4"><th>Thursday</th><td>6 AM to 5 PM</td></tr>
-        <tr data-days="5"><th>Friday</th><td>6 AM to 5 PM</td></tr>
-        <tr data-days="6"><th>Saturday</th><td>6 AM to 4 PM</td></tr>
-        <tr data-days="0"><th>Sunday</th><td>Closed</td></tr>
+        <tr data-days="1"><th scope="row">Monday</th><td>6 AM to 5 PM</td></tr>
+        <tr data-days="2"><th scope="row">Tuesday</th><td>6 AM to 5 PM</td></tr>
+        <tr data-days="3"><th scope="row">Wednesday</th><td>6 AM to 5 PM</td></tr>
+        <tr data-days="4"><th scope="row">Thursday</th><td>6 AM to 5 PM</td></tr>
+        <tr data-days="5"><th scope="row">Friday</th><td>6 AM to 5 PM</td></tr>
+        <tr data-days="6"><th scope="row">Saturday</th><td>6 AM to 4 PM</td></tr>
+        <tr data-days="0"><th scope="row">Sunday</th><td>Closed</td></tr>
       </table>
       <iframe class="map" title="Map to George's Deli" loading="lazy" src="https://www.google.com/maps?q=George's+Deli,+287+Windsor+Hwy,+New+Windsor,+NY&amp;output=embed"></iframe> <!-- map -->
     </section>
@@ -138,7 +147,7 @@
     <p>Concept by <a href="https://guerz.lol/websites.html">Guerz</a>, December 2026. Hand tracking runs on your device.</p>
   </footer>
 
-  <video id="cam" playsinline muted hidden></video>                                  <!-- camera feed for hand mode, never shown -->
-  <script src="js/stack.js?v=20261225a"></script>                                   <!-- the sandwich, the open badge -->
+  <video id="cam" playsinline muted hidden aria-hidden="true" tabindex="-1"></video>                                  <!-- camera feed for hand mode, never shown -->
+  <script src="js/stack.js?v=20261225c"></script>                                   <!-- the sandwich, the open badge -->
 </body>
 </html>

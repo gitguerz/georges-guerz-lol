@@ -72,7 +72,7 @@ h2 { font-size: clamp(32px, 4.4vw, 54px); }                    /* section headin
 .pic-wide { grid-row: span 2; }                                /* the big one */
 .pic-wide img { aspect-ratio: auto; height: 100%; min-height: 360px; } /* fills its space */
 .orders { list-style: none; padding: 22px; margin: 0; background: var(--green); color: #fff; border-radius: 6px; display: grid; gap: 12px; } /* the menu board */
-.orders b { display: block; font: 400 21px/1.2 var(--head); color: var(--mustard); } /* item */
+.orders b { display: block; font: 400 21px/1.2 var(--head); color: #f2c04e; } /* item */
 .orders span { color: #d4e2d8; }                               /* why */
 
 /* parties */
@@ -117,6 +117,13 @@ h2 { font-size: clamp(32px, 4.4vw, 54px); }                    /* section headin
   #hero-roll { height: 230px; }                                /* shorter counter */
   .board, .parties, .tickets { grid-template-columns: 1fr; }   /* one column */
   .pic-wide { grid-row: auto; }                                /* no span */
-  .pic-wide img { min-height: 0; }                             /* natural height */
+  .pic-wide img { min-height: 0; height: auto; }                             /* natural height */
   .visit { grid-template-columns: 1fr; }                       /* one column */
 }
+
+/* ---------- accessibility ---------- */
+:focus-visible { outline: 3px solid #111 !important; outline-offset: 3px !important; box-shadow: 0 0 0 3px #fff !important; } /* a two-tone ring, visible on light and dark */
+main:focus { outline: none !important; box-shadow: none !important; } /* the skip link lands here without boxing the page */
+html { scroll-padding-top: 6.5rem; }                          /* the sticky header never covers what has focus */
+.skip { position: absolute; left: -999px; top: 8px; z-index: 60; padding: 12px 16px; background: #111; color: #fff; font-weight: 700; } /* tucked away */
+.skip:focus { left: 8px; }                                    /* slides in for keyboards */

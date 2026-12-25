@@ -129,10 +129,10 @@ handBtn.addEventListener('click', async () => {                      // "Use my 
       const files = await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'); // its engine
       landmarker = await vision.HandLandmarker.createFromOptions(files, { baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task', delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 1 }); // one hand
     }
-    camOn = true; handBtn.setAttribute('aria-pressed', 'true'); handBtn.textContent = 'Camera off'; // on
+    camOn = true; handBtn.textContent = 'Turn camera off'; // on
     hint.textContent = `Pinch over the roll to drop ${current}. Tap a topping to switch.`; // new instruction
     watch(video);                                                    // start watching
-  } catch (err) { handBtn.textContent = 'Camera unavailable'; }      // no camera or no permission
+  } catch (err) { handBtn.textContent = 'Camera unavailable'; hint.textContent = 'No camera here. The mouse, a finger or the buttons all work.'; }      // no camera or no permission
 });
 function watch(video) {                                              // follow the pinch
   if (!camOn) return;
@@ -149,7 +149,7 @@ function watch(video) {                                              // follow t
 function stopCam() {                                                 // camera off
   camOn = false; handPt = null; const v = document.getElementById('cam');
   if (v.srcObject) v.srcObject.getTracks().forEach(t => t.stop());   // release the camera
-  v.srcObject = null; handBtn.setAttribute('aria-pressed', 'false'); handBtn.textContent = 'Use my hand'; // back to start
+  v.srcObject = null; handBtn.textContent = 'Use my hand'; // back to start
 }
 
 // ---------- loop ----------
